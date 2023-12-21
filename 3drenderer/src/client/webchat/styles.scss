@@ -1,0 +1,251 @@
+$black: #27262b;
+$white: #ffffff;
+
+$lilara-100: #e8e2ff;
+$lilara-200: #cbbdff;
+$lilara-400: #8b6dff;
+$lilara-500: #6e49ff;
+$lilara-600: #583acc;
+
+$neutral-50: #f4f3f4;
+$neutral-100: #e8e8ea;
+$neutral-500: #6d6a78;
+$neutral-900: #27262b;
+
+$font-family-bot-regular: 'Inter-Regular', Helvetica, Arial, sans-serif !important;
+$font-family-bot-bold: 'Inter-Bold', Helvetica, Arial, sans-serif !important;
+$font-family-bot-semi-bold: 'Inter-SemiBold', Helvetica, Arial, sans-serif !important;
+$font-family-bot-light: 'Inter-Light', Helvetica, Arial, sans-serif !important;
+
+@mixin button {
+  width: auto;
+  padding: 10px 16px;
+  background: $white !important;
+  border-radius: 0px 10px 10px 10px !important;
+  border: 1px solid $lilara-500 !important;
+  white-space: pre-line;
+  text-align: left;
+  color: $lilara-500 !important;
+  cursor: pointer;
+
+  &:hover {
+    background-color: $lilara-500 !important;
+    color: $white !important;
+  }
+}
+
+#botonic-webchat {
+  height: 620px;
+  width: 390px;
+  font-family: $font-family-bot-regular !important;
+  font-size: 16px;
+  border-radius: 24px !important;
+
+  div[role='header'] {
+    border-radius: 24px 24px 0px 0px !important;
+  }
+
+  div[role='message'] {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 8px;
+  }
+
+  div [role='message']:first-child {
+    margin-top: 10px;
+  }
+
+  a {
+    text-shadow: none;
+    color: $lilara-500;
+    text-decoration: underline;
+  }
+}
+
+@media (max-width: 650px) {
+  #botonic-webchat {
+    width: 100vw !important;
+    position: absolute !important;
+    right: 0px !important;
+    bottom: 0px !important;
+    border-radius: 0px !important;
+  }
+}
+
+div [role='webview'] {
+  border-radius: 24px !important;
+}
+
+div [role='webview-header'] {
+  display: none;
+}
+
+div [role='webchat'] {
+  z-index: 100;
+
+  .user-input-container {
+    input {
+      font-size: 16px !important;
+    }
+  }
+}
+
+.text-bot {
+  background: transparent !important;
+  border-radius: 10px 10px 10px 0px;
+  max-width: 90% !important;
+  display: flex;
+  flex-direction: row;
+  flex-flow: row wrap;
+  margin: 0px 4px !important;
+  padding: 0px !important;
+
+  //Text div
+  div:first-of-type {
+    color: $black !important;
+    background: $neutral-50 !important;
+    padding: 12px !important;
+    border-radius: 10px 10px 10px 0px !important;
+    white-space: pre-line;
+    max-width: 90% !important;
+  }
+
+  .message-buttons-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    background: $white;
+    padding: 4px 0px;
+    width: 100%;
+  }
+
+  // Arrow bubble
+  > div:nth-last-child(-n + 2) {
+    display: none !important;
+  }
+
+  button {
+    @include button;
+  }
+
+  ul,
+  ol {
+    padding-left: 15px;
+    display: grid;
+  }
+
+  p {
+    margin-bottom: 14px;
+  }
+
+  p:last-child {
+    margin-bottom: 0px;
+  }
+}
+
+//To display an image next to the time under a bot message
+div[role='message'] {
+  .botonic-timestamp-bot {
+    div:first-of-type {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      margin-top: 4px !important;
+      padding: 0px 0px 0px 10px !important;
+      font-family: $font-family-bot-regular;
+      color: $neutral-500;
+      &::before {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        background: $lilara-500 !important;
+        border-radius: 50% !important;
+        content: url('data:image/svg+xml;utf8, <svg width="14" height="11" viewBox="0 0 14 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.925781 4.82031C0.808594 4.9375 0.75 5.09375 0.75 5.25V7.75C0.75 7.92578 0.808594 8.08203 0.925781 8.19922C1.04297 8.31641 1.19922 8.375 1.375 8.375H2V4.625H1.375C1.19922 4.625 1.04297 4.70312 0.925781 4.82031ZM9.8125 2.125H7.625V0.875C7.625 0.542969 7.33203 0.25 7 0.25C6.64844 0.25 6.375 0.542969 6.375 0.875V2.125H4.1875C3.30859 2.125 2.625 2.82812 2.625 3.6875V9C2.625 9.70312 3.17188 10.25 3.875 10.25H10.125C10.8086 10.25 11.375 9.70312 11.375 9V3.6875C11.375 2.82812 10.6719 2.125 9.8125 2.125ZM5.75 8.375H4.5V7.75H5.75V8.375ZM5.125 6.03125C4.67578 6.03125 4.34375 5.69922 4.34375 5.25C4.34375 4.82031 4.67578 4.46875 5.125 4.46875C5.55469 4.46875 5.90625 4.82031 5.90625 5.25C5.90625 5.69922 5.55469 6.03125 5.125 6.03125ZM7.625 8.375H6.375V7.75H7.625V8.375ZM9.5 8.375H8.25V7.75H9.5V8.375ZM8.875 6.03125C8.42578 6.03125 8.09375 5.69922 8.09375 5.25C8.09375 4.82031 8.42578 4.46875 8.875 4.46875C9.30469 4.46875 9.65625 4.82031 9.65625 5.25C9.65625 5.69922 9.30469 6.03125 8.875 6.03125ZM13.0547 4.82031C12.9375 4.70312 12.7812 4.625 12.625 4.625H12V8.375H12.625C12.7812 8.375 12.9375 8.31641 13.0547 8.19922C13.1719 8.08203 13.25 7.92578 13.25 7.75V5.25C13.25 5.09375 13.1719 4.9375 13.0547 4.82031Z" fill="white"/></svg>');
+        height: 20px !important;
+        width: 20px !important;
+        margin-right: 4px !important;
+      }
+    }
+  }
+  .botonic-timestamp-user {
+    div:first-of-type {
+      color: $neutral-500;
+      font-family: $font-family-bot-regular;
+    }
+  }
+}
+
+.text-user {
+  background: transparent !important;
+  border-radius: 10px 10px 0px 10px !important;
+  max-width: 90% !important;
+  margin: 0px 3px !important;
+
+  //Text div
+  > div {
+    color: $white !important;
+    background: $lilara-500 !important;
+    padding: 12px !important;
+    border-radius: 10px 10px 0px 10px !important;
+    margin: 5px !important;
+    white-space: pre-line;
+  }
+}
+
+.custom-bot {
+  margin: 0px 5px !important;
+  padding: 0px;
+  max-width: 90% !important;
+  background: transparent !important;
+  > div {
+    padding: 0px;
+  }
+
+  // Arrow bubble
+  > div:nth-last-child(-n + 2) {
+    padding: 25px 0px !important;
+    align-items: flex-start;
+    margin-left: -5px !important;
+    > div {
+      margin: -5px -3px;
+      border: 9px solid rgba(0, 0, 0, 0);
+      border-right-color: #f2f2f2 !important;
+      margin-left: 1px !important;
+    }
+  }
+}
+
+.custom-rating {
+  width: 100% !important;
+  > div:first-child {
+    > div:first-child {
+      p {
+        background: $neutral-100;
+        border-radius: 4px 4px 4px 0px;
+        padding: 12px;
+        margin: 0px 0px 5px 0px;
+        color: $black;
+        font-weight: 400;
+      }
+    }
+  }
+  button {
+    @include button;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 37px;
+    box-sizing: border-box;
+    border-radius: 0px 4px 4px 4px;
+    border: none;
+    margin: 0px !important;
+
+    &:disabled {
+      cursor: auto;
+      background-color: $neutral-100 !important;
+      color: $black !important;
+    }
+  }
+}

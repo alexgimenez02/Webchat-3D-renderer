@@ -1,0 +1,1 @@
+export const TRANSCRIPT_HEADER_IMAGE_URL = ''
