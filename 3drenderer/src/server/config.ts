@@ -5,8 +5,7 @@ import { BotonicPluginFlowBuilderOptions } from '@botonic/plugin-flow-builder/li
 
 import { ClientConfig, clientConfig } from '../client/config'
 import { context } from './domain/user-data'
-import { trackEvent } from './tracking'
-import { BotRequest, BotSession } from './types'
+import { BotSession } from './types'
 import { ENVIRONMENT, isProduction } from './utils/env-utils'
 
 function getDynamoDbConfig(env: Env) {
@@ -27,10 +26,6 @@ function getFlowBuilderConfig(
       : 'https://api.ent0.flowbuilder.prod.hubtype.com/flow/draft',
     getLocale: (session: Session) => context(session as BotSession).locale,
     getAccessToken: () => 'token_flow_builder', // Used locally,
-    trackEvent: async (request, eventName, args) => {
-      //@ts-ignore
-      await trackEvent(request as BotRequest, eventName, args)
-    },
   }
 }
 

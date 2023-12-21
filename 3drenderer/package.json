@@ -7,13 +7,7 @@
     "build_production": "ENVIRONMENT=production webpack --env.target=all --mode=production",
     "build_staging": "ENVIRONMENT=staging webpack --env.target=all --mode=production",
     "build_local": "ENVIRONMENT=local webpack --env.target=all --mode=development",
-    "lint": "npm run lint-core -- --fix && npm run prettier",
-    "lint-ci": "npm run lint-core -- -c .eslintrc-ci.js && npm run prettier",
-    "lint-core": "npm run lint-test && eslint_d --cache --quiet '{src,tests}/**/*.[t]{s,sx}'",
-    "lint-test": "tsc --project tsconfig.tests.json ",
-    "prettier": "prettier --no-error-on-unmatched-pattern --write '**/*.md' '**/*.css' '.*.js' '*.js{,on}'",
     "start": "ENVIRONMENT=local webpack-dev-server --env.target=dev  --mode=development",
-    "test": "jest  --passWithNoTests",
     "preversion": "npm run lint-ci",
     "# version issue": "See https://github.com/npm/cli/issues/2010. Temporarily checking all files have been git-added",
     "postversion": "git add package.json package-lock.json && git diff --exit-code && git commit && git push && git push --tags"
