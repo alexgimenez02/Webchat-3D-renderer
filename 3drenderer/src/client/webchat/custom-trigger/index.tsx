@@ -1,13 +1,8 @@
 import { getBotonicApp, staticAsset } from '@botonic/react'
 import * as React from 'react'
 
-import { getEnvironment } from '../../../server/utils/env-utils'
 import CommentSVG from '../../assets/comment.svg'
-import WebchatIcon from '../../assets/Webchat.svg'
-import WhatsappIcon from '../../assets/WhatsApp.svg'
-import { clientConfig } from '../../config'
 import TriggerButtonState from '../utils/custom-trigger-state'
-import { IntegrationsMenu } from './integrations-menu'
 import {
   AnimatedText,
   Container,
@@ -20,11 +15,9 @@ const baseId = 'botonic-trigger'
 const triggerButtonText = (
   <div id={`${baseId}-text`}>
     <p id={`${baseId}-p1`}>Do you want to see some</p>
-    <p id={`${baseId}-p2`}>demos in different channels?</p>
+    <p id={`${baseId}-p2`}>3D renders?</p>
   </div>
 )
-
-const urls = clientConfig[getEnvironment()].triggerButtonUrls
 
 export interface IntegrationOptions {
   text: string
@@ -32,38 +25,14 @@ export interface IntegrationOptions {
   onClick: () => void
 }
 
-const integrations: IntegrationOptions[] = [
-  // {
-  //   text: 'Messenger',
-  //   image: FacebookIcon,
-  //   onClick: () => window.open(urls.facebook),
-  // },
-  {
-    text: 'WhatsApp',
-    image: WhatsappIcon,
-    onClick: () => window.open(urls.whatsapp),
-  },
-  {
-    text: 'Web chat',
-    image: WebchatIcon,
-    onClick: () => getBotonicApp().open(),
-  },
-]
-
 export const CustomTrigger = (): React.ReactElement => {
   const triggerRef = React.useRef<HTMLDivElement>(null)
   let firstAnimationTimeout: NodeJS.Timeout
-  const [showIntegrationMenu, setShowIntegrationMenu] = React.useState(false)
 
   const addHover = () => {
     if (!TriggerButtonState.firstAnimationShown) {
       TriggerButtonState.setFirstAnimationShown(true)
       clearTimeout(firstAnimationTimeout)
-    }
-
-    if (!showIntegrationMenu) {
-      triggerRef.current?.classList.remove('no-hover')
-      triggerRef.current?.classList.add('hover')
     }
   }
   const removeHover = () => {
@@ -85,31 +54,14 @@ export const CustomTrigger = (): React.ReactElement => {
     }, 6000)
   }, [])
 
-  React.useEffect(() => {
-    if (showIntegrationMenu) {
-      removeHover()
-    }
-  }, [showIntegrationMenu])
-
   const handleClick = (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
     removeHover()
-    if (integrations?.length) {
-      event.stopPropagation()
-      setShowIntegrationMenu(!showIntegrationMenu)
-    }
+    event.stopPropagation()
+    getBotonicApp().open()
   }
 
   return (
     <Container>
-      {showIntegrationMenu && integrations?.length ? (
-        <IntegrationsMenu
-          baseId={baseId}
-          integrations={integrations}
-          show={showIntegrationMenu}
-          onClickOutside={() => setShowIntegrationMenu(!showIntegrationMenu)}
-        />
-      ) : null}
-
       <ContainerTriggerButton
         id={`${baseId}-button`}
         onMouseOver={addHover}

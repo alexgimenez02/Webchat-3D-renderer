@@ -40,8 +40,8 @@ export const IntegrationButton = styled.div<IntegrationButtonProps>`
     props.isFirstElement
       ? '16px 16px 0px 0px'
       : props.isLastElement
-      ? '0px 0px 16px 16px'
-      : '0px'};
+        ? '0px 0px 16px 16px'
+        : '0px'};
   display: flex;
   justify-content: space-between;
   align-items: center;
