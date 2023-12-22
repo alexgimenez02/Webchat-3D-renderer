@@ -74,7 +74,7 @@ const typescriptLoaderConfig = {
 }
 
 const fileLoaderConfig = {
-  test: /\.(png|svg|jpg|gif)$/,
+  test: /\.(png|svg|jpg|gif|glb|gltf|obj|fbx|mtl)$/,
   use: [
     {
       loader: 'file-loader',

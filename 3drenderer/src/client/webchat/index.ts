@@ -66,9 +66,6 @@ export const webchat: WebchatArgs = {
         blobTick: false,
         style: {},
       },
-      timestamps: {
-        format: () => createFormatTimestamp(),
-      },
     },
     button: {
       messageType: 'text',

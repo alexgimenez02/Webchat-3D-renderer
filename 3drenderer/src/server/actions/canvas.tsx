@@ -1,6 +1,8 @@
 import { Text } from '@botonic/react'
 import * as React from 'react'
+import { Suspense } from 'react'
 
+import ThreeScene from '../three/three-scene'
 import { BotRequest } from '../types'
 
 export class CanvasAction extends React.Component {
@@ -8,6 +10,6 @@ export class CanvasAction extends React.Component {
     return
   }
   render() {
-    return <Text>Hello world!</Text>
+    return <ThreeScene />
   }
 }

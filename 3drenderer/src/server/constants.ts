@@ -19,3 +19,8 @@ export const BACKDOOR_COMMANDS = {
 // separators
 
 export const SEPARATOR = '|'
+
+// values
+
+export const WEBCHAT_MESSAGE_WIDTH = 224
+export const WEBCHAT_MESSAGE_HEIGHT = 452
