@@ -3,7 +3,7 @@ import React, { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
 import { WEBCHAT_MESSAGE_HEIGHT, WEBCHAT_MESSAGE_WIDTH } from '../constants'
-import textureSrc from './objects/sun/color.jpg'
+import textureSrc from './objects/football/color.jpg'
 
 const ThreeScene: React.FC = () => {
   const mountRef = useRef<HTMLDivElement>(null)
