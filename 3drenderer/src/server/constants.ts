@@ -8,7 +8,7 @@ export const countries = {
   SPAIN: 'ES',
 }
 export const languages = {
-  SPANISH: 'es',
+  ENGLISH: 'en',
 }
 
 export const BACKDOOR_COMMANDS = {

@@ -24,7 +24,7 @@ export class UserData {
   static createWithDefaults(): UserData {
     return new UserData({
       country: countries.SPAIN,
-      language: languages.SPANISH,
+      language: languages.ENGLISH,
     })
   }
 
@@ -41,6 +41,6 @@ export class UserData {
 export function context(session: BotSession): ContextWithLocale {
   const userData = UserData.get(session)
   return {
-    locale: `${userData.language}-${userData.country}`,
+    locale: `${userData.language}`,
   }
 }

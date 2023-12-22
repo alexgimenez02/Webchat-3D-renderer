@@ -8,6 +8,11 @@ const config = CONFIG[getEnvironment()]
 
 export const plugins: core.PluginConfig<any>[] = [
   {
+    id: 'hubtypeBabel',
+    resolve: require('@botonic/plugin-hubtype-babel'),
+    options: config.hubtypeBabel,
+  },
+  {
     id: 'BotonicPluginFlowBuilder',
     resolve: require('@botonic/plugin-flow-builder'),
     options: config.BotonicPluginFlowBuilder,

@@ -3,6 +3,7 @@ import './styles.scss'
 import { WebchatApp, WebchatArgs, WebchatMessage } from '@botonic/react'
 
 import { WELCOME_PAYLOAD } from '../../server/constants'
+import ThreeScene from '../../server/three/three-scene'
 import { CustomHeader } from './custom-header'
 import { AttachmentsButton } from './custom-input-user/attachments-button'
 import { EmojiPickerButton } from './custom-input-user/emoji-picker-button'
@@ -19,6 +20,7 @@ declare global {
 }
 
 window.botonicOnInit = (app: WebchatApp) => {
+  app.clearMessages()
   app.addUserPayload(WELCOME_PAYLOAD)
 }
 window.botonicOnOpen = (app: WebchatApp) => {
@@ -55,7 +57,7 @@ export const webchat: WebchatArgs = {
     style: {},
     brand: {},
     message: {
-      customTypes: [],
+      customTypes: [ThreeScene],
       style: {},
       bot: {
         style: {},

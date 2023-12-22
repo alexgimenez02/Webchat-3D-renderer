@@ -2,7 +2,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script type="text/javascript" src="NETLIFY_URL"></script>
+    <script type="text/javascript" src="https://test-sendgrid-bot-096ae3ea-ac34-4b00-af84-25cf9d09666c.netlify.app/webchat.botonic.js"></script>
     <style type="text/css">
       @font-face {
         font-family: 'Inter-Bold';
@@ -27,12 +27,12 @@
     <script type="text/javascript">
       document.addEventListener('DOMContentLoaded', function (event) {
         Botonic.render(document.getElementById('webchatRoot'), {
-          appId: 'APP_ID',
+          appId: '0abcf617-a69d-46ac-a450-0a629ac91c8b',
           onInit: async app => {
             const urlParams = new URLSearchParams(location.search)
             const locale = urlParams.get('locale')
               ? urlParams.get('locale')
-              : 'es-ES'
+              : 'en-ES'
             const [language, country] = locale.split('-')
             app.updateUser({
               extra_data: {
