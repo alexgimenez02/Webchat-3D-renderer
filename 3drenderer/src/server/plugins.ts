@@ -10,7 +10,7 @@ export const plugins: core.PluginConfig<any>[] = [
   {
     id: 'BotonicPluginFlowBuilder',
     resolve: require('@botonic/plugin-flow-builder'),
-    options: config.flowBuilder,
+    options: config.BotonicPluginFlowBuilder,
   },
   {
     id: 'track',

@@ -1,7 +1,6 @@
 // payloads
 
-export const WELCOME_PAYLOAD = 'ADD_WELCOME_PAYLOAD'
-export const SUBMITED_WEBVIEW_PAYLOAD = 'ADD_SUBMITED_WEBVIEW_PAYLOAD'
+export const WELCOME_PAYLOAD = '7dbefb03-2897-40f6-86ce-98a22dde7a63'
 
 // objects
 

@@ -49,18 +49,19 @@ $font-family-bot-light: 'Inter-Light', Helvetica, Arial, sans-serif !important;
     display: flex;
     gap: 5px;
     margin-bottom: 8px;
+    div [class$='custom-bot'] {
+        &>div:nth-child(2) {
+          display: none;
+        }
+    
+        &>div:nth-child(3) {
+          display: none;
+        }
+      }
   }
 
   div [role='message']:first-child {
     margin-top: 10px;
-    div [class$='custom-bot']{
-      & > div:nth-child(2){
-        display: none;
-      }
-      & > div:nth-child(3){
-        display: none;
-      }
-    }
   }
  
 

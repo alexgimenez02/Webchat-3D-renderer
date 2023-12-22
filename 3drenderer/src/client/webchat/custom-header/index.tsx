@@ -49,7 +49,7 @@ export const CustomHeader = (props: any): React.ReactElement => {
             setIsDownloading={setIsDownloading}
             setIsSuccessfulDownload={setIsSuccessfulDownload}
           />
-          Conversational App
+          3D Renderer app
         </HeaderTitleContainer>
 
         <HeaderButton onClick={handleMinify}>

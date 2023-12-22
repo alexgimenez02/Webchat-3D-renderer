@@ -1,3 +1,1 @@
-import { ExampleWebview } from './example'
-
-export const webviews = [ExampleWebview]
+export const webviews = []

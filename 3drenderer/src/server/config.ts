@@ -3,10 +3,9 @@ import { DynamoDbOptions } from '@botonic/plugin-dynamodb'
 import { Env } from '@botonic/plugin-dynamodb/lib/infrastructure/config'
 import { BotonicPluginFlowBuilderOptions } from '@botonic/plugin-flow-builder/lib/cjs/types'
 
-import { ClientConfig, clientConfig } from '../client/config'
 import { context } from './domain/user-data'
 import { BotSession } from './types'
-import { ENVIRONMENT, isProduction } from './utils/env-utils'
+import { ENVIRONMENT } from './utils/env-utils'
 
 function getDynamoDbConfig(env: Env) {
   return {
@@ -21,33 +20,28 @@ function getFlowBuilderConfig(
   env: ENVIRONMENT
 ): BotonicPluginFlowBuilderOptions {
   return {
-    flowUrl: isProduction(env)
-      ? 'https://api.ent0.flowbuilder.prod.hubtype.com/flow/latest'
-      : 'https://api.ent0.flowbuilder.prod.hubtype.com/flow/draft',
+    flowUrl: 'https://api.ent0.flowbuilder.prod.hubtype.com/flow/latest',
     getLocale: (session: Session) => context(session as BotSession).locale,
-    getAccessToken: () => 'token_flow_builder', // Used locally,
+    getAccessToken: () => '7c36fb85036c2130ce3d0b3574e1e2', // Used locally,
   }
 }
 
-interface Config extends ClientConfig {
+interface Config {
   dynamoDb: DynamoDbOptions
-  flowBuilder: BotonicPluginFlowBuilderOptions
+  BotonicPluginFlowBuilder: BotonicPluginFlowBuilderOptions
 }
 
 export const CONFIG: Record<ENVIRONMENT, Config> = {
   [ENVIRONMENT.LOCAL]: {
-    ...clientConfig[ENVIRONMENT.LOCAL],
     dynamoDb: getDynamoDbConfig(Env.DEV),
-    flowBuilder: getFlowBuilderConfig(ENVIRONMENT.LOCAL),
+    BotonicPluginFlowBuilder: getFlowBuilderConfig(ENVIRONMENT.LOCAL),
   },
   [ENVIRONMENT.STAGING]: {
-    ...clientConfig[ENVIRONMENT.STAGING],
     dynamoDb: getDynamoDbConfig(Env.DEV),
-    flowBuilder: getFlowBuilderConfig(ENVIRONMENT.STAGING),
+    BotonicPluginFlowBuilder: getFlowBuilderConfig(ENVIRONMENT.STAGING),
   },
   [ENVIRONMENT.PRODUCTION]: {
-    ...clientConfig[ENVIRONMENT.PRODUCTION],
     dynamoDb: getDynamoDbConfig(Env.PRO),
-    flowBuilder: getFlowBuilderConfig(ENVIRONMENT.PRODUCTION),
+    BotonicPluginFlowBuilder: getFlowBuilderConfig(ENVIRONMENT.PRODUCTION),
   },
 }

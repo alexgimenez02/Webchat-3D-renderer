@@ -3,9 +3,13 @@ import React, { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 
 import { WEBCHAT_MESSAGE_HEIGHT, WEBCHAT_MESSAGE_WIDTH } from '../constants'
-import textureSrc from './objects/football/color.jpg'
+import textureSrc from './objects/earth/color.jpg'
 
-const ThreeScene: React.FC = () => {
+interface ThreeSceneProps {
+  url: string
+}
+
+const ThreeScene: React.FC<ThreeSceneProps> = ({ url }: ThreeSceneProps) => {
   const mountRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -13,7 +17,6 @@ const ThreeScene: React.FC = () => {
     let camera: THREE.PerspectiveCamera
     let renderer: THREE.WebGLRenderer
     let square: THREE.Mesh
-
     const initScene = () => {
       // Initialize scene, camera, and renderer
       scene = new THREE.Scene()
@@ -34,7 +37,7 @@ const ThreeScene: React.FC = () => {
 
       const squareGeometry = new THREE.SphereGeometry(15, 15, 15) // Adjust the size as needed
       const squareLoader = new THREE.TextureLoader()
-      const texture = squareLoader.load(textureSrc) // Adjust the color
+      const texture = squareLoader.load(url) // Adjust the color
       const squareMaterial = new THREE.MeshBasicMaterial({ map: texture }) // Apply the loaded texture
       square = new THREE.Mesh(squareGeometry, squareMaterial)
       scene.add(square)
