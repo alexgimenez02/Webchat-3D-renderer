@@ -13,7 +13,7 @@ export class SunAction extends React.Component {
     return (
       <>
         <Text>This is render of the Sun:</Text>
-        <ThreeScene url={textureSrc} />
+        <ThreeScene textureUrl={textureSrc} />
       </>
     )
   }

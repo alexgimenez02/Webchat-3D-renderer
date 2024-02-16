@@ -1,22 +1,30 @@
 import { customMessage } from '@botonic/react'
 import React, { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls'
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader'
 
 import { WEBCHAT_MESSAGE_HEIGHT, WEBCHAT_MESSAGE_WIDTH } from '../constants'
-import textureSrc from './objects/earth/color.jpg'
+import { Sphere } from './three-components/sphere'
 
 interface ThreeSceneProps {
-  url: string
+  url?: string
+  textureUrl?: string
 }
 
-const ThreeScene: React.FC<ThreeSceneProps> = ({ url }: ThreeSceneProps) => {
+const ThreeScene: React.FC<ThreeSceneProps> = ({
+  url,
+  textureUrl,
+}: ThreeSceneProps) => {
   const mountRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     let scene: THREE.Scene
     let camera: THREE.PerspectiveCamera
     let renderer: THREE.WebGLRenderer
-    let square: THREE.Mesh
+    let root: THREE.Group<THREE.Object3DEventMap>
+    let controls: OrbitControls
+    const sphere = Sphere({ textureUrl })
     const initScene = () => {
       // Initialize scene, camera, and renderer
       scene = new THREE.Scene()
@@ -31,22 +39,41 @@ const ThreeScene: React.FC<ThreeSceneProps> = ({ url }: ThreeSceneProps) => {
 
       renderer = new THREE.WebGLRenderer()
       renderer.setSize(WEBCHAT_MESSAGE_WIDTH, WEBCHAT_MESSAGE_HEIGHT / 2)
-
+      controls = new OrbitControls(camera, renderer.domElement)
       // Append the renderer to the DOM
       mountRef.current?.appendChild(renderer.domElement)
 
-      const squareGeometry = new THREE.SphereGeometry(15, 15, 15) // Adjust the size as needed
-      const squareLoader = new THREE.TextureLoader()
-      const texture = squareLoader.load(url) // Adjust the color
-      const squareMaterial = new THREE.MeshBasicMaterial({ map: texture }) // Apply the loaded texture
-      square = new THREE.Mesh(squareGeometry, squareMaterial)
-      scene.add(square)
+      if (url === undefined) {
+        scene.add(sphere)
+      } else {
+        const loader = new GLTFLoader()
+
+        loader.load(
+          url,
+          glb => {
+            root = glb.scene
+            root.scale.set(0.2, 0.2, 0.2)
+            scene.add(root)
+          },
+          xhr => {
+            console.log((xhr.loaded / xhr.total) * 100 + '% loaded')
+          },
+          error => {
+            console.log('An error happened', error)
+          }
+        )
+      }
     }
 
     const animate = () => {
       requestAnimationFrame(animate)
 
-      square.rotation.y += 0.01
+      controls.update()
+      // if (root) {
+      //   root.rotation.y += 0.01
+      // } else {
+      //   sphere.rotation.y += 0.01
+      // }
 
       // Render the scene
       if (renderer && scene && camera) {
@@ -54,7 +81,14 @@ const ThreeScene: React.FC<ThreeSceneProps> = ({ url }: ThreeSceneProps) => {
       }
     }
 
+    const addLight = () => {
+      const light = new THREE.DirectionalLight(0xffffff, 1)
+      light.position.set(2, 2, 5)
+      scene.add(light)
+    }
+
     initScene()
+    addLight()
     animate()
 
     // Cleanup
@@ -65,6 +99,10 @@ const ThreeScene: React.FC<ThreeSceneProps> = ({ url }: ThreeSceneProps) => {
         scene.remove(...scene.children)
         renderer.dispose()
         canvas.remove()
+
+        if (controls) {
+          controls.dispose()
+        }
       }
     }
   }, []) // Empty dependency array means this effect runs once after the initial render

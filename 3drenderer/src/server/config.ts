@@ -2,11 +2,11 @@ import { Session } from '@botonic/core'
 import { DynamoDbOptions } from '@botonic/plugin-dynamodb'
 import { Env } from '@botonic/plugin-dynamodb/lib/infrastructure/config'
 import { BotonicPluginFlowBuilderOptions } from '@botonic/plugin-flow-builder/lib/cjs/types'
+import { PluginHubtypeBabelOptions } from '@botonic/plugin-hubtype-babel'
 
 import { context } from './domain/user-data'
 import { BotSession } from './types'
 import { ENVIRONMENT } from './utils/env-utils'
-import { PluginHubtypeBabelOptions } from '@botonic/plugin-hubtype-babel'
 
 function getDynamoDbConfig(env: Env) {
   return {
@@ -23,7 +23,7 @@ function getFlowBuilderConfig(
   return {
     flowUrl: 'https://api.ent0.flowbuilder.prod.hubtype.com/flow/latest',
     getLocale: (session: Session) => context(session as BotSession).locale,
-    getAccessToken: () => '39d5bebcab44f733c43ee08d0d8aa0', // Used locally,
+    getAccessToken: () => 'c842bb1c5b6aa7fdef0ba6e62a17a8', // Used locally,
   }
 }
 

@@ -13,7 +13,7 @@ export class MarsAction extends React.Component {
     return (
       <>
         <Text>This is render of Mars:</Text>
-        <ThreeScene url={textureSrc} />
+        <ThreeScene textureUrl={textureSrc} />
       </>
     )
   }

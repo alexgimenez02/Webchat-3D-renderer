@@ -13,7 +13,7 @@ export class MoonAction extends React.Component {
     return (
       <>
         <Text>This is render of the Moon:</Text>
-        <ThreeScene url={textureSrc} />
+        <ThreeScene textureUrl={textureSrc} />
       </>
     )
   }
