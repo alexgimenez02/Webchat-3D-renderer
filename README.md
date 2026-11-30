@@ -1,1 +1,1 @@
-# Hubtype-hackathon-dec-2023
+# Webchat 3D renderer
